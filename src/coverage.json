@@ -1,0 +1,78 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-13T09:29:33.332Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 3,
+    "items": [
+      {
+        "id": "REQ-11",
+        "summary": "Reserve dedicated, responsive ad container spaces (“ad slots”) across the main calculator flow so the layout can later accommodate ads without breaking readability or causing major content reflow.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/ads/AdSlot.tsx",
+          "frontend/src/features/calculator/HostingCalculator.tsx",
+          "frontend/src/features/calculator/ResultsView.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/ads/AdSlot.tsx",
+          "frontend/src/features/calculator/HostingCalculator.tsx",
+          "frontend/src/features/calculator/ResultsView.tsx"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Fix the build/deployment failure by ensuring the project produces a valid static frontend build output from the existing Vite + React app under the expected frontend directory, and redeploy successfully.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/vite.config.ts",
+          "frontend/README.md",
+          "frontend/index.html"
+        ],
+        "matchedFiles": [
+          "frontend/vite.config.ts",
+          "frontend/README.md"
+        ]
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Provide a complete ZIP export of the project in a clean, systematic structure suitable for manual upload to Hostinger Pages, including the built static output needed for static hosting.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/scripts/export-hostinger-zip.sh",
+          "frontend/HOSTINGER_PAGES_EXPORT.md",
+          "frontend/README.md"
+        ],
+        "matchedFiles": [
+          "frontend/scripts/export-hostinger-zip.sh",
+          "frontend/HOSTINGER_PAGES_EXPORT.md",
+          "frontend/README.md"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/HOSTINGER_PAGES_EXPORT.md",
+    "frontend/README.md",
+    "frontend/scripts/export-hostinger-zip.sh",
+    "frontend/src/components/ads/AdSlot.tsx",
+    "frontend/src/features/calculator/HostingCalculator.tsx",
+    "frontend/src/features/calculator/ResultsView.tsx",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/vite.config.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

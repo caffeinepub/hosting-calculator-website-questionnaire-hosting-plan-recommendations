@@ -1,0 +1,93 @@
+{
+  "kind": "build_request",
+  "title": "Reserve ad layout space, fix build/deploy output, and provide systematic ZIP export for Hostinger Pages",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-11",
+      "text": "Reserve dedicated, responsive ad container spaces (“ad slots”) across the main calculator flow so the layout can later accommodate ads without breaking readability or causing major content reflow.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4",
+          "msg-6"
+        ],
+        "quotes": [
+          "1)Leave some space for ads",
+          "Yes"
+        ]
+      },
+      "acceptanceCriteria": [
+        "At least one ad slot is visible on the calculator questionnaire view and at least one ad slot is visible on the results view.",
+        "Ad slots have clear placeholder styling and labeling (English) indicating they are reserved ad spaces (e.g., “Ad space”).",
+        "Ad slots are responsive (stack appropriately on mobile) and do not overlap core UI elements or reduce form usability.",
+        "Ad slots do not negatively impact SEO/crawlability (no hidden overlay, no obstructive interstitial behavior)."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Fix the build/deployment failure by ensuring the project produces a valid static frontend build output from the existing Vite + React app under the expected frontend directory, and redeploy successfully.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-4"
+        ],
+        "quotes": [
+          "Fix error and deploy again",
+          "2)Fix error and deploy again"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A production build completes successfully for the frontend without missing-folder/missing-output errors.",
+        "The deployment process uses the correct frontend root and publishes the correct build output directory for static hosting.",
+        "The deployed site loads successfully and the calculator flow works end-to-end in the deployed environment."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Provide a complete ZIP export of the project in a clean, systematic structure suitable for manual upload to Hostinger Pages, including the built static output needed for static hosting.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4",
+          "msg-6"
+        ],
+        "quotes": [
+          "3)give me all files in zip form in systematic manner so,I can upload it in hostinger pages",
+          "Yes"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A ZIP artifact is produced that includes the full source project (frontend and backend folders) organized consistently (no missing essential files).",
+        "The ZIP includes (or clearly separates) the production static build output folder required for Hostinger Pages static upload.",
+        "Instructions (English) are added/updated in documentation to explain exactly which folder to upload to Hostinger Pages and how to verify it locally.",
+        "The exported static build works when served as a static site (no requirement for the Motoko canister/backend to function for the calculator experience)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend files under the immutable paths listed in SYSTEM_CONTEXT must not be edited; compose existing components instead (e.g., use components under frontend/src/components/ui without modifying them).",
+    "Keep all Motoko logic (if any is added later) inside the single actor at backend/main.mo; only add backend migrations if persistent state changes are introduced.",
+    "Use English for all user-facing text."
+  ],
+  "nonGoals": [
+    "Do not integrate a real ad network (e.g., AdSense) or load third-party ad scripts; only reserve layout space/containers.",
+    "Do not introduce a requirement for the backend canister to run the calculator; the calculator should remain fully client-side for static hosting scenarios.",
+    "Do not change or redesign unrelated existing features beyond what is needed to add ad slots and fix build/deploy/export."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

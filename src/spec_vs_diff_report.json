@@ -1,0 +1,53 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-13T09:29:33.329Z",
+  "summary": "Implemented responsive ad slot placeholders via a reusable AdSlot component and integrated it into the calculator flow files (questionnaire and results). Added Hostinger Pages export documentation and a build+ZIP export script, and introduced a Vite config aimed at producing a static-friendly dist output. Some parts of the build/deploy fix acceptance criteria (especially “redeploy successfully”/published root correctness) cannot be fully verified from the provided diff summary alone.",
+  "missing_requirements": [
+    {
+      "id": "REQ-12",
+      "requirement": "Fix the build/deployment failure and redeploy successfully (correct frontend root and correct published build output directory for static hosting; deployed site loads end-to-end).",
+      "reason": "The diff shows a Vite config that outputs to dist and sets base './', but there is no visible evidence of deployment configuration changes (e.g., hosting provider config, CI settings) or proof that deployment uses the correct root/output and loads successfully end-to-end. From the diff summary alone, this cannot be confirmed.",
+      "evidence": [
+        "frontend/vite.config.ts",
+        "frontend/README.md (truncated; deployment verification not confirmable from shown content)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Added a placeholder hook file for future backend queries (useQueries.ts) unrelated to reserving ad slots, fixing build/deploy, or creating a Hostinger ZIP export.",
+      "reason": "BuildRequest does not request adding a new hook module; it only specifies keeping the calculator client-side and focusing on ad slots/build/export.",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "description": "Added/updated a machine-readable project summary/state file (project_state.json) describing broader SEO/content expansion not part of the requested work.",
+      "reason": "The BuildRequest is narrowly scoped to ad slots, build/deploy output, and Hostinger ZIP export; broader SEO/content roadmap text is not requested.",
+      "evidence": [
+        "project_state.json (truncated)"
+      ]
+    },
+    {
+      "description": "Added a repository file inventory/summary (frontend-file-summaries.txt).",
+      "reason": "Not requested by the BuildRequest requirements or acceptance criteria.",
+      "evidence": [
+        "frontend-file-summaries.txt"
+      ]
+    }
+  ],
+  "confidence": 0.68,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/HOSTINGER_PAGES_EXPORT.md",
+    "frontend/README.md",
+    "frontend/scripts/export-hostinger-zip.sh",
+    "frontend/src/components/ads/AdSlot.tsx",
+    "frontend/src/features/calculator/HostingCalculator.tsx",
+    "frontend/src/features/calculator/ResultsView.tsx",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/vite.config.ts",
+    "project_state.json"
+  ]
+}

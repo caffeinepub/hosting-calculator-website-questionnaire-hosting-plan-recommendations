@@ -1,0 +1,64 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-reserve-dedicated-responsive-ad-container-spaces-ad-slots-across-the-main-calculator-flow-so-the-layout-can-later-accommodate-ads-without-breaking-readability-or-causing-major-content-reflow",
+      "featureTitle": "Reserve dedicated, responsive ad container spaces (“ad slots”) across the main calculator flow so the layout can later accommodate ads without breaking readability or causing major content reflow.",
+      "files": [
+        "frontend/src/components/ads/AdSlot.tsx",
+        "frontend/src/features/calculator/HostingCalculator.tsx",
+        "frontend/src/features/calculator/ResultsView.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-fix-the-build-deployment-failure-by-ensuring-the-project-produces-a-valid-static-frontend-build-output-from-the-existing-vite-react-app-under-the-expected-frontend-directory-and-redeploy-successfully",
+      "featureTitle": "Fix the build/deployment failure by ensuring the project produces a valid static frontend build output from the existing Vite + React app under the expected frontend directory, and redeploy successfully.",
+      "files": [
+        "frontend/README.md",
+        "frontend/vite.config.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-provide-a-complete-zip-export-of-the-project-in-a-clean-systematic-structure-suitable-for-manual-upload-to-hostinger-pages-including-the-built-static-output-needed-for-static-hosting",
+      "featureTitle": "Provide a complete ZIP export of the project in a clean, systematic structure suitable for manual upload to Hostinger Pages, including the built static output needed for static hosting.",
+      "files": [
+        "frontend/HOSTINGER_PAGES_EXPORT.md",
+        "frontend/README.md",
+        "frontend/scripts/export-hostinger-zip.sh"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

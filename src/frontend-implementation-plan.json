@@ -1,0 +1,87 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Ad slot placeholders + reliable static build output + Hostinger Pages ZIP export",
+  "requirements": [
+    {
+      "id": "REQ-11",
+      "summary": "Add dedicated responsive ad-slot placeholders to questionnaire and results views without disrupting usability or SEO.",
+      "acceptanceCriteria": [
+        "At least one ad slot is visible on the calculator questionnaire view and at least one ad slot is visible on the results view.",
+        "Ad slots have clear placeholder styling and labeling (English) indicating they are reserved ad spaces (e.g., “Ad space”).",
+        "Ad slots are responsive (stack appropriately on mobile) and do not overlap core UI elements or reduce form usability.",
+        "Ad slots do not negatively impact SEO/crawlability (no hidden overlay, no obstructive interstitial behavior)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ads/AdSlot.tsx",
+          "operation": "create",
+          "description": "Create a reusable, responsive AdSlot placeholder component (e.g., labeled \"Ad space\") with non-obstructive styling and fixed/reserved height to minimize reflow. Use shadcn-ui building blocks (e.g., Card/Badge/Separator where appropriate) to match the app style. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/calculator/HostingCalculator.tsx",
+          "operation": "modify",
+          "description": "Wire AdSlot into the main questionnaire view layout (at least one visible ad slot) using responsive Tailwind layout so it stacks on mobile and never overlaps form controls. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/calculator/ResultsView.tsx",
+          "operation": "modify",
+          "description": "Wire AdSlot into the results view layout (at least one visible ad slot), ensuring it remains visible without covering content and stays responsive across breakpoints. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Ensure the Vite + React frontend produces a valid static build output from the frontend directory and is configured for correct static publishing.",
+      "acceptanceCriteria": [
+        "A production build completes successfully for the frontend without missing-folder/missing-output errors.",
+        "The deployment process uses the correct frontend root and publishes the correct build output directory for static hosting.",
+        "The deployed site loads successfully and the calculator flow works end-to-end in the deployed environment."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/vite.config.ts",
+          "operation": "create",
+          "description": "Add/standardize Vite config for static hosting: ensure a consistent build output directory (e.g., dist) under frontend, and configure static-friendly settings (such as relative base when needed for static hosting) so deployment does not fail due to missing output."
+        },
+        {
+          "path": "frontend/README.md",
+          "operation": "modify",
+          "description": "Update documentation to reflect the correct frontend root and static publish directory for deployments (including Hostinger Pages), and add a clear local production verification step (build + preview) to confirm the calculator works end-to-end."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Verify/adjust the app HTML shell so it remains compatible with Vite production builds and static hosting (no assumptions that break when served from a static output directory)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Add a systematic ZIP export process and documentation for Hostinger Pages, including the built static output for upload.",
+      "acceptanceCriteria": [
+        "A ZIP artifact is produced that includes the full source project (frontend and backend folders) organized consistently (no missing essential files).",
+        "The ZIP includes (or clearly separates) the production static build output folder required for Hostinger Pages static upload.",
+        "Instructions (English) are added/updated in documentation to explain exactly which folder to upload to Hostinger Pages and how to verify it locally.",
+        "The exported static build works when served as a static site (no requirement for the Motoko canister/backend to function for the calculator experience)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/scripts/export-hostinger-zip.sh",
+          "operation": "create",
+          "description": "Create an export script that (1) runs the frontend production build, then (2) produces a ZIP with a clean, systematic structure including frontend source, backend folder (as a copied folder via relative path), and the built static output folder required for Hostinger Pages upload."
+        },
+        {
+          "path": "frontend/HOSTINGER_PAGES_EXPORT.md",
+          "operation": "create",
+          "description": "Add step-by-step English instructions for creating the ZIP, which folder to upload to Hostinger Pages for static hosting (the built static output), and how to verify locally by serving the built output as a static site (no backend required)."
+        },
+        {
+          "path": "frontend/README.md",
+          "operation": "modify",
+          "description": "Link to the Hostinger Pages export guide and summarize the required upload folder and verification steps for manual Hostinger Pages deployments."
+        }
+      ]
+    }
+  ]
+}

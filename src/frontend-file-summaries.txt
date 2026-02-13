@@ -1,0 +1,16 @@
+{
+  "frontend/src/App.tsx": "Root application component that renders the HostingCalculator as the main view without routing.",
+  "frontend/src/features/calculator/types.ts": "TypeScript type definitions for calculator answers, hosting recommendations, and plan structures.",
+  "frontend/src/data/hostingCatalog.ts": "Static catalog of 18+ curated hosting plans across 6 categories with detailed specs and pricing.",
+  "frontend/src/features/recommendation/engine.ts": "Client-side recommendation engine that analyzes user inputs and generates hosting category suggestions with explanations and ranked plan selections.",
+  "frontend/src/features/calculator/HostingCalculator.tsx": "Main questionnaire component with hero section, four-step form, validation, sidebar ad slots, and view state management for transitioning to results.",
+  "frontend/src/features/calculator/ResultsView.tsx": "Results display component showing recommended hosting category, explanation, top 3 ranked plans with detailed specs, sidebar ad slots, important caveats, and edit functionality.",
+  "frontend/src/index.css": "Global styles with warm orange/amber OKLCH color theme for both light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration with Inter font family, custom shadows, and extended theme tokens matching the warm color palette.",
+  "frontend/README.md": "Comprehensive documentation covering features, tech stack, local development, ad integration, Cloudflare Pages and Hostinger Pages deployment instructions, and project structure.",
+  "frontend/src/hooks/useQueries.ts": "Placeholder file for future backend queries; currently empty as the calculator is fully client-side.",
+  "frontend/src/components/ads/AdSlot.tsx": "Reusable responsive ad slot placeholder component with configurable sizes (small, medium, large) and clear labeling for advertisement spaces.",
+  "frontend/vite.config.ts": "Vite configuration for static hosting with relative base path, consistent dist output directory, and optimized build settings.",
+  "frontend/HOSTINGER_PAGES_EXPORT.md": "Step-by-step guide for exporting and deploying the static site to Hostinger Pages, including build verification, upload instructions, troubleshooting, and deployment checklist.",
+  "frontend/scripts/export-hostinger-zip.sh": "Bash script that builds the production site and creates a systematic ZIP package with the static build output, source code, backend folder, and deployment instructions for Hostinger Pages upload."
+}

@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 7,
+  "summary": "Expand the hosting calculator site into an SEO-friendly content website (FAQs, large blog/articles section, internal interlinking, and a side-by-side comparison table), with reserved layout space for ads, and provide a clean ZIP export suitable for manual upload to Hostinger Pages (in addition to Cloudflare deployment).",
+  "architectural_notes": [
+    "Target deployment: Cloudflare (e.g., Cloudflare Pages)",
+    "Add multi-page content structure (FAQs, blog/articles, comparison) with internal linking for SEO.",
+    "Add dedicated ad-slot containers (e.g., header/sidebar/in-content) with responsive spacing so ads can be inserted later without layout shifts.",
+    "Ensure the project can be exported as a static build with a predictable output folder for manual hosting uploads (e.g., Hostinger Pages)."
+  ],
+  "known_issues": [
+    "Deployment/build failed because the system could not locate the frontend folder or build output."
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-create-a-single-page-hosting-calculator-flow-that-asks-the-user-for-basic-inputs-and-produces-hosting-recommendations-inputs-must-include-website-type-monthly-visitors-cms-platform-used-and-approximate-website-size",
+      "title": "Create a single-page hosting calculator flow that asks the user for basic inputs and produces hosting recommendations. Inputs must include: website type, monthly visitors, CMS/platform used, and approximate website size.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-recommendation-engine-that-converts-the-user-s-inputs-into-a-a-suggested-hosting-category-e-g-shared-vps-dedicated-managed-wordpress-cloud-b-a-short-explanation-of-why-and-c-a-ranked-list-of-3-recommended-plan-options-with-key-specs-price-range-estimate-storage-bandwidth-visitors-guidance-and-who-it-s-best-for",
+      "title": "Implement a recommendation engine that converts the user’s inputs into (a) a suggested hosting category (e.g., shared/VPS/dedicated/managed WordPress/cloud), (b) a short explanation of why, and (c) a ranked list of 3 recommended plan options with key specs (price range estimate, storage, bandwidth/visitors guidance, and who it’s best for).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-lightweight-data-model-for-hosting-providers-plans-can-be-a-curated-static-catalog-and-display-provider-plan-details-in-the-results-including-important-caveats-e-g-ssl-included-backups-support-level-and-scalability-notes",
+      "title": "Add a lightweight data model for hosting providers/plans (can be a curated static catalog) and display provider/plan details in the results, including important caveats (e.g., SSL included, backups, support level, and scalability notes).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-a-simple-export-friendly-build-setup-and-deployment-guidance-for-hosting-the-frontend-on-cloudflare-pages-while-clearly-documenting-backend-expectations-if-any-given-that-cloudflare-cannot-run-the-motoko-canister-if-the-app-can-run-fully-client-side-ensure-it-does-not-require-the-backend-canister-to-function",
+      "title": "Provide a simple export-friendly build setup and deployment guidance for hosting the frontend on Cloudflare Pages, while clearly documenting backend expectations (if any) given that Cloudflare cannot run the Motoko canister. If the app can run fully client-side, ensure it does not require the backend canister to function.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-visual-theme-and-layout-suitable-for-a-hosting-calculator-tool-distinct-style-typography-spacing-and-component-styling-and-use-it-consistently-across-the-questionnaire-and-results-pages-do-not-use-a-blue-purple-theme",
+      "title": "Apply a coherent visual theme and layout suitable for a “hosting calculator” tool (distinct style, typography, spacing, and component styling) and use it consistently across the questionnaire and results pages. Do not use a blue+purple theme.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-static-hero-branding-image-and-use-it-in-the-ui-e-g-top-banner-of-the-calculator-page-store-generated-images-under-frontend-public-assets-generated-and-reference-them-directly-from-the-frontend",
+      "title": "Add a static hero/branding image and use it in the UI (e.g., top banner of the calculator page). Store generated images under frontend/public/assets/generated and reference them directly from the frontend.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-faq-section-with-many-hosting-related-faqs-covering-topics-aligned-with-the-calculator-hosting-types-traffic-visitors-wordpress-vs-other-cms-storage-site-size-ssl-backups-support-scaling-migration-uptime-pricing-renewals-etc-and-render-it-as-a-dedicated-page-that-is-reachable-via-primary-site-navigation",
+      "title": "Add an FAQ section with many hosting-related FAQs (covering topics aligned with the calculator: hosting types, traffic/visitors, WordPress vs other CMS, storage/site size, SSL/backups/support, scaling, migration, uptime, pricing/renewals, etc.), and render it as a dedicated page that is reachable via primary site navigation.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-blog-articles-section-containing-40-seo-friendly-articles-in-english-focused-on-the-hosting-companies-included-in-the-current-catalog-e-g-bluehost-siteground-hostgator-digitalocean-linode-vultr-wp-engine-kinsta-flywheel-aws-google-cloud-cloudflare-inmotion-liquid-web-a2-hosting-shopify-bigcommerce-plus-related-hosting-topics-and-make-them-browsable-via-a-blog-index-and-individual-article-pages",
+      "title": "Create a blog/articles section containing 40+ SEO-friendly articles in English focused on the hosting companies included in the current catalog (e.g., Bluehost, SiteGround, HostGator, DigitalOcean, Linode, Vultr, WP Engine, Kinsta, Flywheel, AWS, Google Cloud, Cloudflare, InMotion, Liquid Web, A2 Hosting, Shopify, BigCommerce), plus related hosting topics, and make them browsable via a blog index and individual article pages.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-make-the-website-seo-friendly-by-adding-crawlable-routes-not-a-single-view-only-ui-adding-sensible-page-titles-meta-descriptions-and-implementing-strong-internal-linking-between-the-calculator-faqs-provider-company-pages-comparison-pages-and-relevant-blog-posts-including-related-content-sections",
+      "title": "Make the website SEO-friendly by adding crawlable routes (not a single-view-only UI), adding sensible page titles/meta descriptions, and implementing strong internal linking between the calculator, FAQs, provider/company pages, comparison pages, and relevant blog posts (including “related content” sections).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-side-by-side-hosting-plan-comparison-table-view-that-allows-users-to-compare-multiple-plans-at-least-the-3-recommended-plans-across-key-attributes-provider-plan-name-price-range-storage-bandwidth-category-best-for-and-key-features",
+      "title": "Add a side-by-side hosting plan comparison table view that allows users to compare multiple plans (at least the 3 recommended plans) across key attributes (provider, plan name, price range, storage, bandwidth, category, best-for, and key features).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-reserve-dedicated-responsive-ad-container-spaces-ad-slots-across-the-main-calculator-flow-so-the-layout-can-later-accommodate-ads-without-breaking-readability-or-causing-major-content-reflow",
+      "title": "Reserve dedicated, responsive ad container spaces (“ad slots”) across the main calculator flow so the layout can later accommodate ads without breaking readability or causing major content reflow.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-build-deployment-failure-by-ensuring-the-project-produces-a-valid-static-frontend-build-output-from-the-existing-vite-react-app-under-the-expected-frontend-directory-and-redeploy-successfully",
+      "title": "Fix the build/deployment failure by ensuring the project produces a valid static frontend build output from the existing Vite + React app under the expected frontend directory, and redeploy successfully.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-a-complete-zip-export-of-the-project-in-a-clean-systematic-structure-suitable-for-manual-upload-to-hostinger-pages-including-the-built-static-output-needed-for-static-hosting",
+      "title": "Provide a complete ZIP export of the project in a clean, systematic structure suitable for manual upload to Hostinger Pages, including the built static output needed for static hosting.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a hosting calculator website that collects basic site requirements and recommends suitable hosting providers/plans.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Deploy/host the website on Cloudflare (Cloudflare Pages or equivalent).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add an FAQ section with many FAQs related to hosting/plan selection topics covered by the calculator.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Create 40+ SEO-friendly articles/blog posts about the listed hosting companies and related hosting topics.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Make the website SEO-friendly with interlinking between pages and strong SEO-oriented on-page content structure.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Add a comparison table/view to show multiple hosting options side-by-side.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Reserve/allocate layout space for ads (ad slots/containers) across key pages without breaking the UI/SEO layout.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Provide a complete, systematically organized ZIP of all project files/build output suitable for manual upload to Hostinger Pages.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Support deployment/hosting on Hostinger Pages (in addition to Cloudflare Pages), ensuring the build output is compatible for static hosting upload.",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Hosting calculator website (questionnaire + hosting plan recommendations)",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

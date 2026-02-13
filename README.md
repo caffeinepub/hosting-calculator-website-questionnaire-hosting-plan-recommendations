@@ -1,2 +1,3 @@
-# hosting-calculator-website-questionnaire-hosting-plan-recommendations
-Exported from Caffeine project: Hosting calculator website (questionnaire + hosting plan recommendations)
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`
